@@ -28,14 +28,14 @@ export default function App() {
         if (controller.signal.aborted) return
         console.error(error)
         setStatus('error')
-        toast.error('Failed to load shows. Please try again.', { id: 'shows-error' })
+        toast.error('Failed to load shows. Please try again.', { id: `shows-error-${attempt}` })
       })
 
     return () => controller.abort()
   }, [attempt])
 
   function handleRetry() {
-    toast.dismiss('shows-error')
+    toast.dismiss(`shows-error-${attempt}`)
     setStatus('loading')
     setAttempt((current) => current + 1)
   }
