@@ -4,8 +4,6 @@
 
 /* Light Mode. Dark Mode is the default: index.html sets data-theme="dark". */
 :root {
-  color-scheme: light;
-
   --bg-primary: #F4F5F7;
   --bg-surface: #FFFFFF;
   --bg-surface-hover: #E9ECEF;
@@ -37,8 +35,6 @@
 }
 
 [data-theme="dark"] {
-  color-scheme: dark;
-
   --bg-primary: #0F1115;
   --bg-surface: #181B22;
   --bg-surface-hover: #222630;
