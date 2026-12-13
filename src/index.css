@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Light Mode. Dark Mode is the default: index.html sets data-theme="dark". */
+:root {
+  color-scheme: light;
+
+  --bg-primary: #F4F5F7;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #E9ECEF;
+  --border-subtle: rgba(15, 17, 21, 0.08);
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #9CA3AF;
+  --accent-primary: #D90429;
+  --accent-primary-hover: #B80022;
+  --accent-rating: #D97706;
+
+  --status-ongoing-text: #15803D;
+  --status-ongoing-bg: rgba(34, 197, 94, 0.12);
+  --status-ended-text: #475569;
+  --status-ended-bg: rgba(100, 116, 139, 0.12);
+  --status-canceled-text: #B91C1C;
+  --status-canceled-bg: rgba(239, 68, 68, 0.12);
+
+  --card-shadow: 0 2px 8px rgba(15, 17, 21, 0.06);
+
+  /* Text over a poster looks the same in both themes. */
+  --text-on-poster: #F3F4F6;
+  --poster-scrim: linear-gradient(
+    to top,
+    rgba(15, 17, 21, 0.92) 0%,
+    rgba(15, 17, 21, 0.4) 50%,
+    transparent 100%
+  );
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #0F1115;
+  --bg-surface: #181B22;
+  --bg-surface-hover: #222630;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --accent-primary: #E50914;
+  --accent-primary-hover: #F40612;
+  --accent-rating: #F59E0B;
+
+  --status-ongoing-text: #22C55E;
+  --status-ongoing-bg: rgba(34, 197, 94, 0.15);
+  --status-ended-text: #94A3B8;
+  --status-ended-bg: rgba(100, 116, 139, 0.15);
+  --status-canceled-text: #F87171;
+  --status-canceled-bg: rgba(239, 68, 68, 0.15);
+
+  --card-shadow: 0 0 transparent;
+}
+
+/* Maps the tokens to utilities: bg-surface, text-secondary, border-subtle, ... */
+@theme inline {
+  --background-color-primary: var(--bg-primary);
+  --background-color-surface: var(--bg-surface);
+  --background-color-surface-hover: var(--bg-surface-hover);
+  --border-color-subtle: var(--border-subtle);
+  --text-color-primary: var(--text-primary);
+  --text-color-secondary: var(--text-secondary);
+  --text-color-muted: var(--text-muted);
+  --text-color-on-poster: var(--text-on-poster);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-primary-hover);
+  --color-rating: var(--accent-rating);
+
+  --text-color-status-ongoing: var(--status-ongoing-text);
+  --background-color-status-ongoing: var(--status-ongoing-bg);
+  --text-color-status-ended: var(--status-ended-text);
+  --background-color-status-ended: var(--status-ended-bg);
+  --text-color-status-canceled: var(--status-canceled-text);
+  --background-color-status-canceled: var(--status-canceled-bg);
+
+  --shadow-card: var(--card-shadow);
+  --background-image-poster-scrim: var(--poster-scrim);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+}
