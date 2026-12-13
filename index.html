@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TV Show Catalog</title>
+    <!-- Inline so a saved light theme applies before the first paint. Dark is the default. -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {
+        // Storage is blocked: keep the default theme.
+      }
+    </script>
     <!-- Inline so the browser paints the theme's canvas before index.css loads. -->
     <style>
       :root { color-scheme: light; }

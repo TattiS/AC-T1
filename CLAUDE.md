@@ -13,7 +13,7 @@ Never hardcode hex colors directly in components. Always use semantic CSS variab
 | `--border-subtle` | `rgba(255, 255, 255, 0.08)` | `rgba(15, 17, 21, 0.08)` | Hairline dividers, card borders, input outlines. |
 | `--text-primary` | `#F3F4F6` | `#111827` | Series titles, headings, primary body copy. |
 | `--text-secondary` | `#9CA3AF` | `#4B5563` | Release year, episode count, genres, metadata. |
-| `--text-muted` | `#6B7280` | `#9CA3AF` | Placeholders, disabled labels, timestamps. |
+| `--text-muted` | `#878E9B` | `#646B79` | Placeholders, disabled labels, timestamps. |
 | `--accent-primary` | `#E50914` | `#D90429` | Primary CTAs ("Watch", "Add to List"), active tabs/filters. |
 | `--accent-primary-hover` | `#F40612` | `#B80022` | Hover state for primary CTA buttons. |
 | `--accent-rating` | `#F59E0B` | `#D97706` | Star icons, IMDb/TMDb rating badges (slightly darker in Light Mode for contrast). |

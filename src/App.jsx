@@ -4,6 +4,7 @@ import { fetchTopShows, searchShows } from './api/tvmaze.js'
 import Loader from './components/Loader.jsx'
 import SearchForm from './components/SearchForm.jsx'
 import ShowCard from './components/ShowCard.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 
 const toasterStyle = {
   '--normal-bg': 'var(--bg-surface)',
@@ -50,7 +51,10 @@ export default function App() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-8">
-      <h1 className="mb-8 text-3xl font-bold text-primary">TV Show Catalog</h1>
+      <header className="mb-8 flex items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold text-primary">TV Show Catalog</h1>
+        <ThemeToggle />
+      </header>
 
       <SearchForm onSearch={loadShows} />
 
