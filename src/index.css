@@ -24,6 +24,9 @@
 
   --card-shadow: 0 2px 8px rgba(15, 17, 21, 0.06);
 
+  /* Dims the page behind a modal in both themes. */
+  --backdrop: rgba(15, 17, 21, 0.7);
+
   /* Text over a poster looks the same in both themes. */
   --text-on-poster: #F3F4F6;
   --poster-scrim: linear-gradient(
@@ -61,6 +64,7 @@
   --background-color-primary: var(--bg-primary);
   --background-color-surface: var(--bg-surface);
   --background-color-surface-hover: var(--bg-surface-hover);
+  --background-color-backdrop: var(--backdrop);
   --border-color-subtle: var(--border-subtle);
   --text-color-primary: var(--text-primary);
   --text-color-secondary: var(--text-secondary);
@@ -83,6 +87,17 @@
 }
 
 @layer base {
+  /* Keeps the page from shifting when an open modal hides the scrollbar. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog:modal) {
+    overflow: hidden;
+    /* The backdrop skips the scrollbar gutter, which shows this color: --backdrop over --bg-primary. */
+    background-color: color-mix(in srgb, rgb(15, 17, 21) 70%, var(--bg-primary));
+  }
+
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);

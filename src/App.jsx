@@ -4,6 +4,7 @@ import { fetchTopShows, searchShows } from './api/tvmaze.js'
 import Loader from './components/Loader.jsx'
 import SearchForm from './components/SearchForm.jsx'
 import ShowCard from './components/ShowCard.jsx'
+import ShowModal from './components/ShowModal.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 
 const toasterStyle = {
@@ -15,6 +16,7 @@ const toasterStyle = {
 export default function App() {
   const [shows, setShows] = useState([])
   const [status, setStatus] = useState('loading')
+  const [selectedShow, setSelectedShow] = useState(null)
   // Every search or retry bumps attempt, so repeating the same query still refetches.
   const [request, setRequest] = useState({ query: '', attempt: 0 })
 
@@ -83,7 +85,7 @@ export default function App() {
         {status === 'success' && shows.length > 0 && (
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {shows.map((show) => (
-              <ShowCard key={show.id} show={show} />
+              <ShowCard key={show.id} show={show} onSelect={setSelectedShow} />
             ))}
           </ul>
         )}
@@ -95,6 +97,10 @@ export default function App() {
           TVmaze
         </a>
       </footer>
+
+      {selectedShow && (
+        <ShowModal show={selectedShow} onClose={() => setSelectedShow(null)} />
+      )}
 
       <Toaster style={toasterStyle} />
     </div>
