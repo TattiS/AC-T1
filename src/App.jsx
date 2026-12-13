@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Toaster, toast } from 'sonner'
-import { fetchTopShows } from './api/tvmaze.js'
+import { fetchTopShows, searchShows } from './api/tvmaze.js'
 import Loader from './components/Loader.jsx'
+import SearchForm from './components/SearchForm.jsx'
 import ShowCard from './components/ShowCard.jsx'
 
 const toasterStyle = {
@@ -13,36 +14,45 @@ const toasterStyle = {
 export default function App() {
   const [shows, setShows] = useState([])
   const [status, setStatus] = useState('loading')
-  const [attempt, setAttempt] = useState(0)
+  // Every search or retry bumps attempt, so repeating the same query still refetches.
+  const [request, setRequest] = useState({ query: '', attempt: 0 })
 
   useEffect(() => {
     const controller = new AbortController()
 
-    fetchTopShows(controller.signal)
-      .then((topShows) => {
+    const pendingShows = request.query
+      ? searchShows(request.query, controller.signal)
+      : fetchTopShows(controller.signal)
+
+    pendingShows
+      .then((loadedShows) => {
         if (controller.signal.aborted) return
-        setShows(topShows)
+        setShows(loadedShows)
         setStatus('success')
       })
       .catch((error) => {
         if (controller.signal.aborted) return
         console.error(error)
         setStatus('error')
-        toast.error('Failed to load shows. Please try again.', { id: `shows-error-${attempt}` })
+        toast.error('Failed to load shows. Please try again.', {
+          id: `shows-error-${request.attempt}`,
+        })
       })
 
     return () => controller.abort()
-  }, [attempt])
+  }, [request])
 
-  function handleRetry() {
-    toast.dismiss(`shows-error-${attempt}`)
+  function loadShows(query) {
+    toast.dismiss(`shows-error-${request.attempt}`)
     setStatus('loading')
-    setAttempt((current) => current + 1)
+    setRequest((current) => ({ query, attempt: current.attempt + 1 }))
   }
 
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-8">
       <h1 className="mb-8 text-3xl font-bold text-primary">TV Show Catalog</h1>
+
+      <SearchForm onSearch={loadShows} />
 
       <main className="flex-1">
         {status === 'loading' && <Loader />}
@@ -52,7 +62,7 @@ export default function App() {
             <p className="text-secondary">Couldn't load shows.</p>
             <button
               type="button"
-              onClick={handleRetry}
+              onClick={() => loadShows(request.query)}
               className="cursor-pointer rounded-lg border border-subtle bg-surface px-4 py-2 font-medium text-primary hover:bg-surface-hover"
             >
               Try again
@@ -60,7 +70,13 @@ export default function App() {
           </div>
         )}
 
-        {status === 'success' && (
+        {status === 'success' && shows.length === 0 && (
+          <p role="status" className="py-24 text-center break-words text-secondary">
+            No shows found for "{request.query}". Try full words from the title.
+          </p>
+        )}
+
+        {status === 'success' && shows.length > 0 && (
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {shows.map((show) => (
               <ShowCard key={show.id} show={show} />
